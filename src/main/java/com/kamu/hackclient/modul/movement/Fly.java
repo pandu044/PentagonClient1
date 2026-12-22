@@ -5,23 +5,18 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
 
 public class Fly extends Module {
-    private boolean prevNoGravity;
-
     public Fly() { super("Fly", "Movement"); }
 
     @Override
     protected void onEnable() {
         MinecraftClient mc = MinecraftClient.getInstance();
-        if (mc.player != null) {
-            prevNoGravity = mc.player.isNoGravity();
-            mc.player.setNoGravity(true);
-        }
+        if (mc.player != null) mc.player.setNoGravity(true);
     }
 
     @Override
     protected void onDisable() {
         MinecraftClient mc = MinecraftClient.getInstance();
-        if (mc.player != null) mc.player.setNoGravity(prevNoGravity);
+        if (mc.player != null) mc.player.setNoGravity(false);
     }
 
     @Override
