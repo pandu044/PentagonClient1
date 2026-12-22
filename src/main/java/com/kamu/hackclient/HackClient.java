@@ -38,7 +38,7 @@ public class HackClient implements ClientModInitializer {
             MatrixStack ms = ctx.matrixStack();
             if (ms == null) return;
             Matrix4f proj = ctx.projectionMatrix();
-            float tickDelta = ctx.tickDelta();
+            float tickDelta = ctx.tickCounter().getTickDelta(false);
             ms.push();
             moduleManager.onRender(ms, ctx.consumers(), tickDelta, proj);
             ms.pop();
