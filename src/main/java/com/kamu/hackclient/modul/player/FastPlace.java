@@ -9,6 +9,11 @@ public class FastPlace extends Module {
     @Override
     public void onTick() {
         MinecraftClient mc = MinecraftClient.getInstance();
-        if (mc.player != null) mc.itemUseCooldown = 0;
+        if (mc.player == null) return;
+        try {
+            var f = MinecraftClient.class.getDeclaredField("itemUseCooldown");
+            f.setAccessible(true);
+            f.setInt(mc, 0);
+        } catch (Exception ignored) {}
     }
 }
