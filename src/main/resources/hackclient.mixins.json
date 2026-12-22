@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.kamu.hackclient.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MixinClientPlayerEntity",
+    "MixinEntity",
+    "MixinWorldRenderer"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
