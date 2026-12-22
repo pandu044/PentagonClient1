@@ -27,11 +27,11 @@ public class ClickGUI extends Screen {
             ctx.fill(x, y, x + w, y + h, 0xAA000000);
             ctx.drawText(textRenderer, cat, x + 4, y + 4, 0xFFFFFF, false);
 
-            int my = y + 20;
+            int itemY = y + 20;
             for (Module m : mods) {
                 int color = m.isEnabled() ? 0x55FF55 : 0xAAAAAA;
-                ctx.drawText(textRenderer, m.getName(), x + 8, my, color, false);
-                my += 14;
+                ctx.drawText(textRenderer, m.getName(), x + 8, itemY, color, false);
+                itemY += 14;
             }
             x += w + 10;
         }
@@ -46,13 +46,13 @@ public class ClickGUI extends Screen {
             int y = 20;
             int w = 100;
             List<Module> mods = HackClient.moduleManager.getByCategory(cat);
-            int my = y + 20;
+            int itemY = y + 20;
             for (Module m : mods) {
-                if (mx >= x + 8 && mx <= x + w - 8 && my <= my && my < my + 14) {
+                if (mx >= x + 8 && mx <= x + w - 8 && my >= itemY && my < itemY + 14) {
                     m.toggle();
                     return true;
                 }
-                my += 14;
+                itemY += 14;
             }
             x += w + 10;
         }
